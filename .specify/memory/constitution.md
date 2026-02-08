@@ -1,55 +1,84 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A (initial version) → 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: Core Principles for Cloud-Native Deployment, Additional Constraints, Development Workflow
+Removed sections: None
+Templates requiring updates: 
+  - ✅ .specify/templates/plan-template.md - Updated to reflect cloud-native principles
+  - ✅ .specify/templates/spec-template.md - Updated to reflect cloud-native requirements  
+  - ✅ .specify/templates/tasks-template.md - Updated to reflect cloud-native tasks
+Follow-up TODOs: None
+-->
+
+# Todo Chatbot Cloud-Native Deployment Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Modular Architecture
+Every component must be independently deployable and scalable; Services must be containerized, follow microservices patterns, and maintain clear interfaces; Clear separation of concerns required between frontend, backend, and AI components.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Reproducible Infrastructure
+All infrastructure must be defined as code using declarative manifests; Kubernetes resources must be version-controlled; Helm charts must be used for packaging and deployment; Deterministic deployments required across environments.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Container Best Practices
+Each service must run in optimized containers with minimal base images; Security scanning required for all container images; Layered caching strategies must be implemented; Images must be tagged with version information.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Kubernetes Native Deployment
+Applications must be designed for container orchestration; Health checks (readiness/liveness) required for all services; Proper resource limits and requests must be defined; Statelessness should be maintained where possible.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. AI-Assisted DevOps
+AI tools may be leveraged for infrastructure generation and troubleshooting; All AI-generated configurations must be validated before deployment; Human oversight required for production changes; Automation should enhance, not replace, human decision-making.
 
-### [PRINCIPLE_6_NAME]
+### VI. Security-First Configuration
+Secrets must be managed through Kubernetes secrets or equivalent secure storage; API keys and credentials must never be hardcoded; Principle of least privilege applies to all service accounts; Network policies should restrict unnecessary communication.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+Technology stack requirements:
+- Container runtime: Docker or compatible
+- Orchestration: Kubernetes (local via Minikube)
+- Packaging: Helm charts
+- Service mesh: Optional but recommended for advanced features
+- Monitoring: Prometheus/Grafana integration encouraged
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Compliance standards:
+- No cloud vendor lock-in (fully portable)
+- Local/offline deployment capable
+- Environment parity across dev/staging/prod
+- Immutable infrastructure patterns
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Deployment policies:
+- Rolling updates as default strategy
+- Blue-green deployments for critical services
+- Automated rollback capabilities
+- Backup and recovery procedures
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Code review requirements:
+- Infrastructure changes require peer review
+- Security implications must be assessed
+- Performance impact evaluation for scaling changes
+- Documentation updates with all changes
+
+Testing gates:
+- Unit tests for individual services
+- Integration tests for service communication
+- End-to-end tests for complete workflows
+- Chaos engineering for resilience validation
+
+Quality gates:
+- Container image scanning passes
+- Kubernetes manifest validation
+- Security posture assessment
+- Performance benchmarks met
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all infrastructure and deployment decisions; Amendments require documentation of impact assessment and approval from lead architects; Migration plans must accompany breaking changes; All deployments must verify compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning follows semantic versioning: MAJOR for breaking infrastructure changes, MINOR for new capabilities, PATCH for clarifications and fixes.
+
+All pull requests and reviews must verify constitutional compliance; Complexity must be justified with clear benefits; Use this document for runtime development guidance.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): Date of initial adoption | **Last Amended**: 2026-02-07

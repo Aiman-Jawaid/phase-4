@@ -91,6 +91,89 @@ BETTER_AUTH_SECRET=your-super-secret-jwt-key-here-make-it-long-and-random
 DATABASE_URL=sqlite:///./todo.db
 ```
 
+## Kubernetes Deployment
+
+### Prerequisites
+- Docker Desktop (with Kubernetes enabled) or Docker Engine
+- Minikube
+- kubectl
+- Helm 3
+- Git
+
+### Deployment Steps
+
+#### 1. Start Minikube Cluster
+```bash
+minikube start
+```
+
+#### 2. Build Docker Images
+First, build the Docker images for the frontend and backend services:
+
+For the frontend:
+```bash
+cd frontend
+docker build -t todo-frontend:latest .
+cd ..
+```
+
+For the backend:
+```bash
+cd backend
+docker build -t todo-backend:latest .
+cd ..
+```
+
+#### 3. Load Images into Minikube
+```bash
+minikube image load todo-frontend:latest
+minikube image load todo-backend:latest
+```
+
+#### 4. Deploy Using Helm
+Navigate to the Helm charts directory and install the main chart:
+
+```bash
+cd helm/todo-chatbot-main-chart
+helm install todo-chatbot . --set frontend.image.tag=latest --set backend.image.tag=latest
+```
+
+#### 5. Verify Deployment
+Check that all pods are running:
+
+```bash
+kubectl get pods
+```
+
+Check that services are available:
+
+```bash
+kubectl get services
+```
+
+#### 6. Access the Application
+Get the frontend service URL:
+
+```bash
+minikube service todo-chatbot-frontend-chart-service --url
+```
+
+Or use the tunnel command to access the service:
+
+```bash
+minikube tunnel
+```
+
+Then access the frontend at the NodePort displayed in the services list.
+
+### Configuration
+Sensitive information like API keys should be stored in Kubernetes secrets:
+
+```bash
+kubectl create secret generic chatbot-secrets \
+  --from-literal=COHERE_API_KEY=<your-api-key>
+```
+
 ## Deployment
 
 ### Frontend Deployment on Vercel
